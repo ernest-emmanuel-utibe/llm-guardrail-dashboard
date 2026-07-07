@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  guardrail-proxy:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SYSTEM_GUARDRAIL_TOPIC=${SYSTEM_GUARDRAIL_TOPIC}
